@@ -59,6 +59,23 @@ class FavoritePage extends StatelessWidget {
                         color: AppColors.gold,
                       ),
                     ),
+                    trailing: IconButton(
+                      icon: const Icon(
+                        Icons.favorite,
+                        color: Colors.red,
+                      ),
+                      onPressed: () {
+                        favoriteProvider.toggleFavorite(product);
+
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          const SnackBar(
+                            content: Text(
+                              "تمت إزالة المنتج من المفضلة",
+                            ),
+                          ),
+                        );
+                      },
+                    ),
                   ),
                 );
               },

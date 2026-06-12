@@ -9,6 +9,7 @@ class FavoritePage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // جلب الـ Provider السحابي
     final favoriteProvider = Provider.of<FavoriteProvider>(context);
 
     return Scaffold(
@@ -17,7 +18,7 @@ class FavoritePage extends StatelessWidget {
         centerTitle: true,
         backgroundColor: AppColors.primaryBlack,
         title: const Text(
-          "المفضلة",
+          "المفضلة السحابية",
           style: TextStyle(
             color: AppColors.gold,
           ),
@@ -26,10 +27,11 @@ class FavoritePage extends StatelessWidget {
       body: favoriteProvider.favorites.isEmpty
           ? const Center(
               child: Text(
-                "لا توجد منتجات بالمفضلة",
+                "لا توجد منتجات بالمفضلة حالياً.\nاضغطي على القلب في المنتجات لتظهر هنا سحابياً!",
+                textAlign: TextAlign.center,
                 style: TextStyle(
                   color: Colors.white,
-                  fontSize: 18,
+                  fontSize: 16,
                 ),
               ),
             )
@@ -46,6 +48,9 @@ class FavoritePage extends StatelessWidget {
                       product.image,
                       width: 60,
                       fit: BoxFit.cover,
+                      errorBuilder: (context, error, stackTrace) => const Icon(
+                          Icons.image_not_supported,
+                          color: Colors.white),
                     ),
                     title: Text(
                       product.name,
@@ -65,12 +70,13 @@ class FavoritePage extends StatelessWidget {
                         color: Colors.red,
                       ),
                       onPressed: () {
+                        // الحذف الفوري من قاعدة البيانات السحابية
                         favoriteProvider.toggleFavorite(product);
 
                         ScaffoldMessenger.of(context).showSnackBar(
                           const SnackBar(
                             content: Text(
-                              "تمت إزالة المنتج من المفضلة",
+                              "تمت إزالة المنتج من المفضلة سحابياً",
                             ),
                           ),
                         );

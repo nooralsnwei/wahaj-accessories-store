@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "739525215076",
+    "project_id": "wahaj-accessories-store",
+    "storage_bucket": "wahaj-accessories-store.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:739525215076:android:a59ac72f9cac3aea41b071",
+        "android_client_info": {
+          "package_name": "com.example.accessories_store"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBiMJ0Ce5S_EbplE2uu6xEtTHiEuyXzlP8"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
